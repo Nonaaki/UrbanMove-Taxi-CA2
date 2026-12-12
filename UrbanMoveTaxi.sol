@@ -1,7 +1,9 @@
-
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
+/// @title UrbanMove Taxi Services
+/// @notice Blockchain-based taxi booking and payment system
+/// @dev Manages driver registration, bookings, payments and refunds
 contract UrbanMoveTaxi {
 
     address public owner;
