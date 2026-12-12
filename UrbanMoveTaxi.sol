@@ -1,3 +1,4 @@
+
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
@@ -57,6 +58,11 @@ contract UrbanMoveTaxi {
         require(msg.sender == owner, "Only owner");
         _;
     }
+    // Validate that the booking exists
+modifier validBooking(uint256 _bookingId) {
+    require(_bookingId < bookingCount, "Invalid booking");
+    _;
+}
 
     constructor() {
         owner = msg.sender;
@@ -103,9 +109,9 @@ contract UrbanMoveTaxi {
     }
 
     // Driver accepts the booking
-    function acceptBooking(uint256 _bookingId) public {
-
-        require(_bookingId < bookingCount, "Invalid booking");
+    function acceptBooking(uint256 _bookingId)
+    public validBooking(_bookingId)
+{
 
         Booking storage booking = bookings[_bookingId];
 
@@ -118,9 +124,9 @@ contract UrbanMoveTaxi {
     }
 
     // Complete the journey and release payment
-    function completeJourney(uint256 _bookingId) public {
-
-        require(_bookingId < bookingCount, "Invalid booking");
+    function completeJourney(uint256 _bookingId)
+    public validBooking(_bookingId)
+{
 
         Booking storage booking = bookings[_bookingId];
 
@@ -145,10 +151,9 @@ contract UrbanMoveTaxi {
     }
 
     // Cancel a booking and refund the passenger
-    function cancelBooking(uint256 _bookingId) public {
-
-        require(_bookingId < bookingCount, "Invalid booking");
-
+    function cancelBooking(uint256 _bookingId)
+    public validBooking(_bookingId)
+{
         Booking storage booking = bookings[_bookingId];
 
         require(msg.sender == booking.passenger, "Only passenger");
@@ -169,11 +174,10 @@ contract UrbanMoveTaxi {
     }
 
     // Display booking information
-    function getBooking(uint256 _bookingId)
-        public view
-        returns (address, address, uint256, Status)
-    {
-        require(_bookingId < bookingCount, "Invalid booking");
+   function getBooking(uint256 _bookingId)
+    public view validBooking(_bookingId)
+    returns (address, address, uint256, Status)
+{
 
         Booking storage booking = bookings[_bookingId];
 
